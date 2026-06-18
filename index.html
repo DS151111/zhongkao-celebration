@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 星辰大海 · 中考大捷</title>
+<style>
+:root {
+  --gold: #e8b860;
+  --warm: #f5deb3;
+  --card-bg: rgba(8,12,28,0.55);
+  --text: #f0ede4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:100vw; min-height:100vh;
+  background:#020818;
+  font-family:"Noto Serif SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden; cursor:default;
+  user-select:none; -webkit-tap-highlight-color:transparent;
+}
+
+#cv { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+#pt { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+
+/* ===== PAPER PLANE ===== */
+.plane {
+  position:fixed; pointer-events:none; z-index:2;
+  animation:planeFly linear forwards;
+}
+@keyframes planeFly {
+  0% { transform:translate(0,0) rotate(5deg); opacity:0; }
+  8% { opacity:0.85; }
+  85% { opacity:0.4; }
+  100% { transform:translate(180px,-400px) rotate(-8deg); opacity:0; }
+}
+
+/* ===== STARDUST ===== */
+.sd {
+  position:fixed; pointer-events:none; z-index:3;
+  width:3px; height:3px; border-radius:50%;
+  background:radial-gradient(circle, #fffde0, rgba(255,220,100,0));
+  box-shadow:0 0 8px #ffd700, 0 0 18px rgba(255,200,0,0.5);
+}
+
+/* ===== FIREFLY ===== */
+.ff2 {
+  position:fixed; pointer-events:none; z-index:3;
+  width:5px; height:5px; border-radius:50%;
+  background:radial-gradient(circle, #fffde0, rgba(255,240,180,0));
+  box-shadow:0 0 10px #ffe870, 0 0 22px rgba(255,220,100,0.55), 0 0 38px rgba(255,200,80,0.18);
+}
+
+/* ===== SPARKLE ===== */
+.sk {
+  position:fixed; pointer-events:none; font-size:28px; z-index:100;
+  animation:skPop 1s ease-out forwards;
+}
+@keyframes skPop {
+  0% { transform:scale(0) translateY(0); opacity:1; }
+  100% { transform:scale(1.8) translateY(-100px); opacity:0; }
+}
+
+/* ===== GRAD CAP BALLOON ===== */
+.cap {
+  position:fixed; pointer-events:none; z-index:2;
+  animation:capRise ease-out forwards;
+}
+@keyframes capRise {
+  0% { transform:translateY(0) scale(0.3); opacity:0; }
+  10% { opacity:0.9; }
+  85% { opacity:0.4; }
+  100% { transform:translateY(-90vh) scale(1.1); opacity:0; }
+}
+
+/* ═══════════ CARD ═══════════ */
+.card-stage {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  z-index:10; pointer-events:none;
+}
+.card {
+  pointer-events:auto; position:relative;
+  width:90%; max-width:560px;
+  background:linear-gradient(160deg,
+    rgba(10,16,32,0.65) 0%,
+    rgba(16,24,42,0.7) 50%,
+    rgba(10,16,32,0.65) 100%
+  );
+  backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
+  border:1px solid rgba(200,160,70,0.25);
+  border-radius:24px;
+  padding:44px 38px 38px;
+  text-align:center;
+  box-shadow:
+    0 20px 80px rgba(0,0,0,0.5),
+    0 0 80px rgba(200,160,70,0.06),
+    0 0 200px rgba(200,160,70,0.02),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  animation:cardIn 1.6s cubic-bezier(0.22,1,0.36,1) both, cardGlow 5s ease-in-out 2s infinite;
+  overflow:hidden;
+}
+@keyframes cardIn {
+  0% { opacity:0; transform:translateY(70px) scale(0.85); filter:blur(14px); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes cardGlow {
+  0%,100% { border-color:rgba(200,160,70,0.2); box-shadow:0 20px 80px rgba(0,0,0,0.5),0 0 80px rgba(200,160,70,0.04); }
+  50% { border-color:rgba(240,200,100,0.45); box-shadow:0 20px 80px rgba(0,0,0,0.5),0 0 120px rgba(200,160,70,0.1); }
+}
+
+/* Star accents on card */
+.card::before {
+  content:'✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+  position:absolute; top:8px; left:20px; right:20px;
+  font-size:8px; color:rgba(200,170,80,0.2); letter-spacing:3px;
+  white-space:nowrap; overflow:hidden;
+}
+
+/* Card icons row */
+.card .icons {
+  font-size:40px; margin-bottom:16px;
+  animation:floatI 3.8s ease-in-out infinite;
+}
+@keyframes floatI {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-10px); }
+}
+
+/* Title */
+.card h1 {
+  font-size:clamp(2rem, 6vw, 3rem); font-weight:800;
+  background:linear-gradient(135deg, #ffe8a0, #d4a850, #f0d080, #c09030, #ffe8a0);
+  background-size:250% 250%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:goldShimmer 3.5s ease-in-out infinite;
+  margin-bottom:6px; letter-spacing:4px;
+  filter:drop-shadow(0 0 16px rgba(220,180,60,0.4));
+}
+@keyframes goldShimmer {
+  0%,100% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+}
+
+.card .sub {
+  font-size:0.8rem; color:rgba(220,180,100,0.45);
+  letter-spacing:5px; margin-bottom:24px;
+}
+
+/* Congratulation lines */
+.card .wish {
+  font-size:1.05rem; color:var(--text);
+  line-height:2.4; text-align:center;
+}
+.card .wish .wl {
+  opacity:0; display:block;
+  animation:lineIn 0.7s ease-out forwards;
+  white-space:pre-line;
+}
+@keyframes lineIn {
+  0% { opacity:0; transform:translateY(10px); filter:blur(5px); }
+  100% { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+
+.card .divider {
+  width:70px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin:22px auto; opacity:0.35;
+}
+
+.card .sig {
+  font-size:0.95rem; color:rgba(240,210,140,0.6);
+  font-style:italic;
+  opacity:0; animation:lineIn 0.8s ease-out 5.6s forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px) {
+  .card { padding:34px 22px 28px; border-radius:20px; }
+  .card h1 { font-size:1.6rem; }
+  .card .icons { font-size:32px; }
+  .card .wish { font-size:0.92rem; line-height:2.2; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+<div id="pt"></div>
+
+<div class="card-stage">
+  <div class="card">
+    <div class="icons">🎓✨🌟✨🎓</div>
+    <h1>中考大捷</h1>
+    <div class="sub">· 2026.06.18 ·</div>
+    <div class="wish">
+      <span class="wl" style="animation-delay:0.8s;">三年的早出晚归</span>
+      <span class="wl" style="animation-delay:1.3s;">所有的试卷、习题、挑灯夜读</span>
+      <span class="wl" style="animation-delay:1.8s;">都在今天，变成了最好的答案</span>
+      <span class="wl" style="animation-delay:2.4s;">三年磨一剑，你做到了 ✨</span>
+      <span class="wl" style="animation-delay:3.0s;">接下来的暑假，尽情撒野</span>
+      <span class="wl" style="animation-delay:3.5s;">睡懒觉、追剧、去想去的地方</span>
+      <span class="wl" style="animation-delay:4.0s;">这是你应得的自由和快乐</span>
+      <span class="wl" style="animation-delay:4.5s;">高中会有新的风景</span>
+      <span class="wl" style="animation-delay:4.9s;">但此刻，享受属于你的胜利</span>
+    </div>
+    <div class="divider"></div>
+    <div class="sig">—— 妹妹真棒，未来可期 🚀</div>
+  </div>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  星辰大海 · Canvas Scene                             ║
+// ╚══════════════════════════════════════════════════════════╝
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+let W,H,T=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+rs();addEventListener('resize',()=>{rs();initAll();});
+const PI2=Math.PI*2;
+
+// ─── STARS ───
+let stars=[];
+function initStars(){
+  stars=[];
+  for(let i=0;i<350;i++){
+    const warm=i<60;
+    stars.push({
+      x:Math.random()*W, y:Math.random()*H*0.65,
+      r:0.3+Math.random()*2.5,
+      ph:Math.random()*PI2, sp:0.002+Math.random()*0.04,
+      warm
+    });
+  }
+}
+function drawStars(){
+  stars.forEach(s=>{
+    const a=0.15+0.85*Math.abs(Math.sin(s.ph+T*s.sp));
+    ctx.fillStyle=s.warm
+      ?`rgba(255,${220+Math.floor(Math.random()*35)},${130+Math.floor(Math.random()*80)},${a})`
+      :`rgba(220,240,255,${a})`;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,PI2);ctx.fill();
+  });
+}
+
+// ─── CONSTELLATIONS ───
+function drawConstellations(){
+  // Connect some bright stars into patterns
+  const cx=W*0.76, cy=H*0.21;
+  // Heart constellation
+  const hpts=[
+    {x:cx,y:cy},
+    {x:cx-20,y:cy-15},{x:cx-35,y:cy-5},{x:cx-25,y:cy+8},
+    {x:cx,y:cy+2},
+    {x:cx+25,y:cy+8},{x:cx+35,y:cy-5},{x:cx+20,y:cy-15},
+  ];
+  const ha=0.2+0.1*Math.sin(T*0.001);
+  ctx.strokeStyle=`rgba(255,220,180,${ha})`;ctx.lineWidth=0.6;
+  ctx.setLineDash([3,4]);
+  ctx.beginPath();ctx.moveTo(hpts[0].x,hpts[0].y);
+  for(let i=1;i<hpts.length;i++)ctx.lineTo(hpts[i].x,hpts[i].y);
+  ctx.closePath();ctx.stroke();
+  ctx.setLineDash([]);
+  hpts.forEach(p=>{
+    ctx.fillStyle=`rgba(255,240,200,${ha*1.5})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,PI2);ctx.fill();
+  });
+
+  // Star constellation (右下)
+  const sx=W*0.2, sy=H*0.16;
+  const spts=[
+    {x:sx,y:sy-18},{x:sx+12,y:sy-6},{x:sx+18,y:sy+8},
+    {x:sx,y:sy+16},{x:sx-18,y:sy+8},{x:sx-12,y:sy-6},
+    {x:sx+12,y:sy-6},{x:sx-12,y:sy-6},{x:sx,y:sy+16},{x:sx,y:sy-18}
+  ];
+  ctx.strokeStyle=`rgba(255,230,180,${ha*0.6})`;ctx.lineWidth=0.4;
+  ctx.setLineDash([2,5]);
+  ctx.beginPath();ctx.moveTo(spts[0].x,spts[0].y);
+  for(let i=1;i<spts.length;i++)ctx.lineTo(spts[i].x,spts[i].y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+// ─── NEBULA ───
+function drawNebula(){
+  for(let i=0;i<5;i++){
+    const nx=W*(0.1+i*0.18), ny=H*(0.05+i*0.04);
+    const g=ctx.createRadialGradient(nx,ny,0,nx,ny,120+Math.sin(i*2+T*0.0005)*40);
+    g.addColorStop(0,`hsla(${260+i*20},50%,60%,0.03)`);
+    g.addColorStop(0.5,`hsla(${260+i*20},50%,60%,0.015)`);
+    g.addColorStop(1,'hsla(260,50%,60%,0)');
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.arc(nx,ny,120+Math.sin(i*2+T*0.0005)*40,0,PI2);ctx.fill();
+  }
+}
+
+// ─── SHOOTING STARS ───
+let shoot=[];
+function drawShoot(){
+  if(Math.random()<0.012&&shoot.length<5) shoot.push({
+    x:W*0.05+Math.random()*W*0.9, y:H*0.02+Math.random()*H*0.2,
+    life:0, max:35+Math.random()*90, ang:-0.2-Math.random()*0.55,
+    spd:3+Math.random()*9, len:50+Math.random()*140
+  });
+  shoot=shoot.filter(s=>{
+    s.life++;if(s.life>s.max)return false;
+    const p=s.life/s.max, a=p<0.1?p*10:(1-p);
+    const sx=s.x+Math.cos(s.ang)*s.spd*s.life, sy=s.y+Math.sin(s.ang)*s.spd*s.life;
+    const ex=sx-Math.cos(s.ang)*s.len*(1-p*0.2), ey=sy-Math.sin(s.ang)*s.len*(1-p*0.2);
+    const g=ctx.createLinearGradient(ex,ey,sx,sy);
+    g.addColorStop(0,'rgba(255,255,255,0)');
+    g.addColorStop(0.35,`rgba(255,255,245,${a*0.35})`);
+    g.addColorStop(1,`rgba(255,255,235,${a})`);
+    ctx.strokeStyle=g;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(sx,sy);ctx.stroke();
+    return true;
+  });
+}
+
+// ─── PAPER PLANES (Canvas) ───
+let planes=[];
+function initPlanes(){
+  planes=[];
+  for(let i=0;i<6;i++) planes.push({
+    x:Math.random()*W, y:H*0.4+Math.random()*H*0.45,
+    spd:0.5+Math.random()*1.2, ang:-0.15-Math.random()*0.3,
+    ph:Math.random()*PI2, sz:0.6+Math.random()*1.1
+  });
+}
+function drawPlane(p){
+  ctx.save();
+  ctx.translate(p.x,p.y);
+  ctx.rotate(p.ang);
+  ctx.scale(p.sz,p.sz);
+  // Body
+  ctx.fillStyle='rgba(240,240,245,0.7)';
+  ctx.beginPath();
+  ctx.moveTo(20,0);
+  ctx.lineTo(-12,-4);
+  ctx.lineTo(-6,0);
+  ctx.lineTo(-12,4);
+  ctx.closePath();
+  ctx.fill();
+  // Fold line
+  ctx.strokeStyle='rgba(200,200,210,0.5)';ctx.lineWidth=0.5;
+  ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(-6,0);ctx.stroke();
+  // Wing detail
+  ctx.fillStyle='rgba(255,255,255,0.3)';
+  ctx.beginPath();
+  ctx.moveTo(8,-1);
+  ctx.lineTo(-4,-3);
+  ctx.lineTo(-4,-1);
+  ctx.lineTo(8,0);
+  ctx.fill();
+  ctx.restore();
+}
+function updatePlanes(){
+  planes.forEach(p=>{
+    p.x+=Math.cos(p.ang)*p.spd;
+    p.y+=Math.sin(p.ang)*p.spd+Math.sin(T*0.002+p.ph)*0.3;
+    if(p.x>W+60||p.x<-60||p.y<-60||p.y>H+60){
+      p.x=Math.random()*W;
+      p.y=H*0.4+Math.random()*H*0.45;
+      p.ang=-0.15-Math.random()*0.3;
+    }
+  });
+}
+
+// ─── GRADUATION CAPS (Canvas) ───
+let caps=[];
+function initCaps(){
+  caps=[];
+  for(let i=0;i<4;i++) caps.push({
+    x:Math.random()*W, y:H*0.55+Math.random()*H*0.4,
+    sy:0.3+Math.random()*0.5, ph:Math.random()*PI2,
+    sz:0.5+Math.random()*0.7
+  });
+}
+function drawCap(c){
+  ctx.save();
+  ctx.translate(c.x,c.y);
+  ctx.scale(c.sz,c.sz);
+  // Cap board
+  ctx.fillStyle='rgba(40,40,50,0.5)';
+  ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.lineTo(10,-3);ctx.lineTo(-10,-3);ctx.fill();
+  // Cap top
+  ctx.fillStyle='rgba(60,60,70,0.5)';
+  ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.lineTo(14,2);ctx.lineTo(-14,2);ctx.fill();
+  // Tassel
+  ctx.strokeStyle='rgba(220,180,60,0.6)';ctx.lineWidth=1.5;
+  const tA=Math.sin(T*0.003+c.ph)*0.3;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(2+Math.sin(tA)*10,8,4+Math.sin(tA)*12,16);ctx.stroke();
+  // Tassel tip
+  ctx.fillStyle='rgba(220,180,60,0.6)';
+  ctx.beginPath();ctx.arc(4+Math.sin(tA)*12,17,2.5,0,PI2);ctx.fill();
+  ctx.restore();
+}
+function updateCaps(){
+  caps.forEach(c=>{
+    c.y-=c.sy;
+    c.x+=Math.sin(T*0.001+c.ph)*0.5;
+    if(c.y<-50){c.y=H*0.55+Math.random()*H*0.4;c.x=Math.random()*W;}
+  });
+}
+
+// ─── GOLDEN STARDUST (Canvas) ───
+let gs=[];
+function initGS(){
+  gs=[];
+  for(let i=0;i<120;i++) gs.push({
+    x:Math.random()*W, y:Math.random()*H,
+    r:0.3+Math.random()*1.5,
+    sy:0.12+Math.random()*0.5,
+    sx:(Math.random()-0.5)*0.2,
+    ph:Math.random()*PI2, a:0.12+Math.random()*0.4
+  });
+}
+function drawGS(){
+  gs.forEach(p=>{
+    p.y-=p.sy;p.x+=p.sx+Math.sin(T*0.0007+p.ph)*0.2;
+    if(p.y<-20){p.y=H+20;p.x=Math.random()*W;}
+    if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+    const a=p.a*(0.35+0.65*Math.sin(T*0.002+p.ph));
+    ctx.fillStyle=`rgba(255,235,160,${a})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,PI2);ctx.fill();
+    if(a>p.a*0.85){
+      ctx.fillStyle=`rgba(255,250,215,${a*0.7})`;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.5,0,PI2);ctx.fill();
+    }
+  });
+}
+
+// ─── DAWN GLOW AT HORIZON ───
+function drawDawn(){
+  // Warm glow at the bottom, symbolizing the bright future ahead
+  const g=ctx.createLinearGradient(0,H*0.5,0,H);
+  g.addColorStop(0,'rgba(255,180,80,0)');
+  g.addColorStop(0.3,'rgba(255,160,60,0.02)');
+  g.addColorStop(0.6,'rgba(255,140,50,0.05)');
+  g.addColorStop(1,'rgba(255,120,40,0.10)');
+  ctx.fillStyle=g;ctx.fillRect(0,H*0.5,W,H*0.5);
+}
+
+// ─── MAIN RENDER ───
+function draw(ts){
+  T=ts;
+  // Deep space gradient
+  const sg=ctx.createLinearGradient(0,0,0,H);
+  sg.addColorStop(0,'#020816');sg.addColorStop(0.25,'#040f28');
+  sg.addColorStop(0.5,'#061636');sg.addColorStop(0.75,'#0a1c40');
+  sg.addColorStop(1,'#0e1e36');
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+
+  drawDawn();
+  drawNebula();
+  drawStars();
+  drawConstellations();
+  drawShoot();
+  updatePlanes();planes.forEach(drawPlane);
+  updateCaps();caps.forEach(drawCap);
+  drawGS();
+
+  requestAnimationFrame(draw);
+}
+
+function initAll(){
+  initStars();initPlanes();initCaps();initGS();
+}
+initAll();
+requestAnimationFrame(draw);
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  CSS PARTICLES + INTERACTIONS                          ║
+// ╚══════════════════════════════════════════════════════════╝
+const PT=document.getElementById('pt');
+const EM=['🎓','✨','🌟','⭐','💫','🚀','🎉','🎊','📚','🦋','💛','🎯'];
+
+// ─── CSS Paper Plane ───
+function spPlane(x,y){
+  const el=document.createElement('div');el.className='plane';
+  const uid='pp'+Date.now()+Math.floor(Math.random()*1e6);
+  const drift=-30+Math.random()*60;
+  const dur=4+Math.random()*5;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%{transform:translate(0,0) rotate(${-5+Math.random()*10}deg);opacity:0}8%{opacity:0.8}85%{opacity:0.35}100%{transform:translate(${100+Math.random()*200}px,${-300-Math.random()*300}px) rotate(${-15+Math.random()*10}deg);opacity:0}}`;
+  document.head.appendChild(st);
+  el.innerHTML=`<svg width="28" height="14" viewBox="0 0 28 14"><path d="M26 7 L2 1 L8 7 L2 13 Z" fill="rgba(240,240,245,0.6)" stroke="rgba(200,200,210,0.4)" stroke-width="0.5"/></svg>`;
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${dur}s ease-out forwards`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},dur*1000+500);
+}
+
+// ─── Stardust ───
+function spSD(x,y){
+  const el=document.createElement('div');el.className='sd';
+  const uid='sd'+Date.now()+Math.floor(Math.random()*1e6);
+  const dx=-50+Math.random()*100, dy=-60-Math.random()*120;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%{transform:translate(0,0) scale(0);opacity:0}18%{transform:translate(${dx*0.2}px,${dy*0.2}px) scale(1.3);opacity:0.95}100%{transform:translate(${dx}px,${dy}px) scale(0);opacity:0}}`;
+  document.head.appendChild(st);
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${1+Math.random()*2.5}s ease-out forwards`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},4000);
+}
+
+// ─── Firefly ───
+function spFf(x,y){
+  const el=document.createElement('div');el.className='ff2';
+  const uid='ff'+Date.now()+Math.floor(Math.random()*1e6);
+  const dx=-35+Math.random()*70, dy=-40+Math.random()*80;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%,100%{transform:translate(0,0) scale(1);opacity:0.08}25%{transform:translate(${dx*0.6}px,${dy}px) scale(1.8);opacity:0.95}50%{transform:translate(${-dx*0.3}px,${dy*1.5}px) scale(0.8);opacity:0.25}75%{transform:translate(${dx*0.8}px,${dy*0.6}px) scale(1.6);opacity:0.85}}`;
+  document.head.appendChild(st);
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${2+Math.random()*4}s ease-in-out`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},7000);
+}
+
+// ─── Grad cap balloon ───
+function spCap(x,y){
+  const el=document.createElement('div');el.className='cap';
+  const uid='cap'+Date.now()+Math.floor(Math.random()*1e6);
+  const drift=-40+Math.random()*80, dur=6+Math.random()*8;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%{transform:translateY(0) scale(0.2) translateX(0);opacity:0}8%{opacity:0.85}85%{opacity:0.3}100%{transform:translateY(-100vh) scale(1.2) translateX(${drift}px);opacity:0}}`;
+  document.head.appendChild(st);
+  el.innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="4" rx="1" fill="rgba(50,50,60,0.6)"/><rect x="2" y="8" width="24" height="3" rx="1" fill="rgba(70,70,80,0.6)"/><path d="M10 11 Q14 22 12 26" stroke="rgba(220,180,60,0.6)" stroke-width="1.5" fill="none"/><circle cx="12" cy="27" r="2.5" fill="rgba(220,180,60,0.6)"/></svg>`;
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${dur}s ease-out forwards`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},dur*1000+500);
+}
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  CLICK INTERACTION                                     ║
+// ╚══════════════════════════════════════════════════════════╝
+document.addEventListener('click',e=>{
+  const cx=e.clientX, cy=e.clientY;
+
+  // Sparkles
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');s.className='sk';s.textContent=EM[Math.floor(Math.random()*EM.length)];
+    const a=Math.random()*PI2, d=30+Math.random()*90;
+    s.style.cssText=`left:${cx+Math.cos(a)*d}px;top:${cy+Math.sin(a)*d}px;animation-delay:${Math.random()*0.25}s`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1100);
+  }
+
+  // Stardust burst
+  for(let i=0;i<20;i++) spSD(cx+(Math.random()-0.5)*60, cy+(Math.random()-0.5)*60);
+
+  // Paper planes
+  for(let i=0;i<4;i++) spPlane(cx+(Math.random()-0.5)*80, cy);
+
+  // Fireflies
+  for(let i=0;i<12;i++) spFf(cx,cy);
+
+  // Grad caps
+  for(let i=0;i<3;i++) spCap(cx+(Math.random()-0.5)*60, cy);
+});
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  AMBIENT SPAWNERS                                      ║
+// ╚══════════════════════════════════════════════════════════╝
+setInterval(()=>{spSD(Math.random()*W,Math.random()*H);},400);
+setInterval(()=>{spFf(Math.random()*W,Math.random()*H);},1800);
+setInterval(()=>{spPlane(Math.random()*W*0.9+W*0.05,H*0.35+Math.random()*H*0.5);},5000);
+setInterval(()=>{spCap(Math.random()*W*0.8+W*0.1,H*0.6+Math.random()*H*0.35);},7000);
+
+// Initial burst
+setTimeout(()=>{
+  for(let i=0;i<8;i++) setTimeout(()=>spPlane(W*0.1+Math.random()*W*0.8,H*0.4+Math.random()*H*0.4),i*350);
+  for(let i=0;i<5;i++) setTimeout(()=>spCap(W*0.15+Math.random()*W*0.7,H*0.55+Math.random()*H*0.35),i*500);
+},2000);
+
+console.log('🎓✨ 妹妹中考大捷！星辰大海，未来可期！✨🎓');
+console.log('💛 点击屏幕释放纸飞机和星尘~');
+</script>
+</body>
+</html>
